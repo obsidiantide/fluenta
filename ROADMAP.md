@@ -21,6 +21,7 @@
 - [x] Move API base URLs to `import.meta.env` instead of hardcoded `localhost:8081`
 - [x] Extract a `useCourses` hook from `Courses.tsx`
 - [x] Extract a `useCourseDetail` hook from `CourseDetail.tsx` (surfaces load errors)
+- [x] Extract a `useClassroom` hook from `Classroom.tsx` (shows Disconnected after a socket drop)
 
 ## Performance & Polish
 - [x] Lazy-load route pages with `React.lazy`

@@ -1,68 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Client } from '@stomp/stompjs';
-import { createStompClient, sendMessage } from '../api/classroom';
-import type { ChatMessage } from '../api/classroom';
+import { useClassroom } from '../hooks/useClassroom';
 import { useAuth } from '../context/AuthContext';
 
 const Classroom = () => {
   const { roomId } = useParams<{ roomId: string }>();
   const { user } = useAuth();
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
-  const [connected, setConnected] = useState(false);
-  const [connecting, setConnecting] = useState(true);
-  const clientRef = useRef<Client | null>(null);
+  const { messages, connected, connecting, send } = useClassroom(roomId, user?.email);
   const bottomRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (!roomId) return;
-
-    const client = createStompClient(
-      roomId,
-      (msg) => setMessages(prev => [...prev, msg]),
-      () => {
-        setConnected(true);
-        setConnecting(false);
-        // Send join notification
-        sendMessage(client, roomId, {
-          sender: user?.email || 'Anonymous',
-          content: `${user?.email} joined the room`,
-          timestamp: '',
-          type: 'JOIN',
-        });
-      }
-    );
-
-    client.activate();
-    clientRef.current = client;
-
-    return () => {
-      if (clientRef.current?.active) {
-        sendMessage(clientRef.current, roomId, {
-          sender: user?.email || 'Anonymous',
-          content: `${user?.email} left the room`,
-          timestamp: '',
-          type: 'LEAVE',
-        });
-        clientRef.current.deactivate();
-      }
-    };
-  }, [roomId, user]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
   const handleSend = () => {
-    if (!input.trim() || !clientRef.current?.active || !roomId) return;
-    sendMessage(clientRef.current, roomId, {
-      sender: user?.email || 'Anonymous',
-      content: input.trim(),
-      timestamp: '',
-      type: 'CHAT',
-    });
-    setInput('');
+    if (send(input)) setInput('');
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
