@@ -12,6 +12,7 @@
 - [x] Tests for `AuthContext` (login/logout, localStorage restore)
 - [x] Tests for `ProtectedRoute`
 - [x] Tests for the Login and Register pages
+- [x] Tests for the Courses page (search, level filter, teacher create flow)
 - [ ] Controller tests for `LessonController` and `EnrollmentController`
 - [x] Tests for the classroom STOMP client (`api/classroom.ts`)
 
