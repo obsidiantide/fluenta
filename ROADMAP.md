@@ -14,6 +14,7 @@
 - [x] Tests for the Login and Register pages
 - [x] Tests for the Courses page (search, level filter, teacher create flow)
 - [x] Tests for the Dashboard page (greeting, stats, empty state, error retry)
+- [x] Tests for the Course detail page (header, lesson expand, materials, empty and error states)
 - [ ] Controller tests for `LessonController` and `EnrollmentController`
 - [x] Tests for the classroom STOMP client (`api/classroom.ts`)
 
