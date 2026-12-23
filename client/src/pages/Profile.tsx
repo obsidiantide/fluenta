@@ -10,10 +10,6 @@ const Profile = () => {
     navigate('/');
   };
 
-  const joinedDate = new Date().toLocaleDateString('en-US', {
-    year: 'numeric', month: 'long', day: 'numeric',
-  });
-
   return (
     <div className="page-container">
       <h1>My Profile</h1>
@@ -36,10 +32,6 @@ const Profile = () => {
         <div className="profile-detail-row">
           <span className="detail-label">🎭 Role</span>
           <span>{user?.role}</span>
-        </div>
-        <div className="profile-detail-row">
-          <span className="detail-label">📅 Member Since</span>
-          <span>{joinedDate}</span>
         </div>
         <div className="profile-detail-row">
           <span className="detail-label">🔒 Auth</span>
