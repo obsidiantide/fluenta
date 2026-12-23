@@ -6,6 +6,7 @@
 - [x] Course search and level filter on the Courses page
 - [ ] Enrollment progress update from the lesson view
 - [ ] Message history for classroom chat rooms
+- [ ] Expose `createdAt` in the auth response and show a real "Member Since" on Profile
 
 ## Test Coverage
 - [x] Vitest setup and tests for `api/auth` and `api/courses`
@@ -17,6 +18,7 @@
 - [x] Tests for the Course detail page (header, lesson expand, materials, empty and error states)
 - [ ] Controller tests for `LessonController` and `EnrollmentController`
 - [x] Tests for the classroom STOMP client (`api/classroom.ts`)
+- [x] Tests for the Profile page (token masking, logout)
 - [x] Tests for the Classroom page (status, message rendering, send on Enter)
 
 ## Architecture & Refactoring
