@@ -17,6 +17,7 @@
 - [x] Tests for the Course detail page (header, lesson expand, materials, empty and error states)
 - [ ] Controller tests for `LessonController` and `EnrollmentController`
 - [x] Tests for the classroom STOMP client (`api/classroom.ts`)
+- [x] Tests for the Classroom page (status, message rendering, send on Enter)
 
 ## Architecture & Refactoring
 - [x] Extract a shared `apiFetch` helper (`api/http.ts`); `courses.ts` migrated
